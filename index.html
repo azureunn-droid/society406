@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍽️ 모두를 위한 한 그릇</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --teal:      #2D7D6F;
+  --teal-mid:  #4AA898;
+  --teal-lite: #E4F4F1;
+  --orange:    #E8773D;
+  --org-lite:  #FEF0E7;
+  --yellow:    #F5C842;
+  --ylw-lite:  #FEFAE8;
+  --purple:    #7B5EA7;
+  --pur-lite:  #F3EEFB;
+  --blue:      #3A7FC1;
+  --blu-lite:  #EBF3FB;
+  --coral:     #E8566A;
+  --cor-lite:  #FDEEF0;
+  --ink:       #1E1E2E;
+  --gray:      #6B7280;
+  --gray-lite: #F3F4F6;
+  --border:    #E5E7EB;
+  --white:     #ffffff;
+  --cream:     #FAFAF8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PROGRESS NAV ──────────────────────────── */
+.progress-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  gap: 0;
+}
+
+.nav-brand {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.nav-steps {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  align-items: center;
+}
+
+.nav-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-step:hover { background: var(--gray-lite); color: var(--ink); }
+.nav-step.active { background: var(--teal); color: #fff; }
+.nav-step.done { color: var(--teal); }
+.nav-step .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+.nav-step.active .dot, .nav-step.done .dot { opacity: 1; }
+
+.nav-save {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.nav-save:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+/* ── HERO ──────────────────────────────────── */
+.hero {
+  margin-top: 56px;
+  position: relative;
+  overflow: hidden;
+  background: var(--teal);
+  padding: 64px 32px 72px;
+  text-align: center;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(255,255,255,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(245,200,66,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 90%, rgba(232,119,61,0.12) 0%, transparent 45%);
+}
+
+.hero-deco {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+  background: #fff;
+}
+
+.hero-emoji {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  padding: 5px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(24px, 5vw, 40px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.hero-title span {
+  color: var(--yellow);
+  position: relative;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.78);
+  max-width: 480px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+}
+
+.hero-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 14px 24px;
+  max-width: 560px;
+}
+
+.hero-goal-icon { font-size: 20px; }
+.hero-goal-text { font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.6; text-align: left; }
+
+.hero-wave {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+}
+
+/* ── MAIN CONTAINER ────────────────────────── */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── SECTION HEADER ────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.section-desc {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-top: -10px;
+  margin-bottom: 18px;
+}
+
+/* ── CARD BASE ──────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+
+/* ── INFO SECTION ──────────────────────────── */
+.info-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 28px 32px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.info-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr 2fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .info-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.info-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.info-field input {
+  width: 100%;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  padding: 6px 2px;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  transition: border-color 0.2s;
+}
+.info-field input:focus { border-bottom-color: var(--teal); }
+.info-field input::placeholder { color: #CBD5E0; }
+
+/* ── PERSONA CARDS ──────────────────────────── */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 540px) {
+  .persona-grid { grid-template-columns: 1fr; }
+}
+
+.persona-card {
+  border-radius: 16px;
+  border: 2px solid transparent;
+  padding: 22px 20px 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.persona-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+}
+
+.persona-card.orange::before { background: var(--orange); }
+.persona-card.teal::before   { background: var(--teal); }
+.persona-card.blue::before   { background: var(--blue); }
+.persona-card.purple::before { background: var(--purple); }
+
+.persona-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+
+.persona-card.selected.orange { border-color: var(--orange); background: var(--org-lite); }
+.persona-card.selected.teal   { border-color: var(--teal);   background: var(--teal-lite); }
+.persona-card.selected.blue   { border-color: var(--blue);   background: var(--blu-lite); }
+.persona-card.selected.purple { border-color: var(--purple); background: var(--pur-lite); }
+
+.persona-check {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.persona-card.selected .persona-check {
+  border-color: transparent;
+  color: #fff;
+}
+.persona-card.selected.orange .persona-check { background: var(--orange); }
+.persona-card.selected.teal   .persona-check { background: var(--teal); }
+.persona-card.selected.blue   .persona-check { background: var(--blue); }
+.persona-card.selected.purple .persona-check { background: var(--purple); }
+
+.persona-emoji {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.persona-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.persona-card.orange .persona-name { color: var(--orange); }
+.persona-card.teal   .persona-name { color: var(--teal); }
+.persona-card.blue   .persona-name { color: var(--blue); }
+.persona-card.purple .persona-name { color: var(--purple); }
+
+.persona-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.persona-card.orange .persona-badge { background: var(--orange); }
+.persona-card.teal   .persona-badge { background: var(--teal); }
+.persona-card.blue   .persona-badge { background: var(--blue); }
+.persona-card.purple .persona-badge { background: var(--purple); }
+
+.persona-facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.persona-facts li {
+  font-size: 12.5px;
+  color: var(--gray);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+.persona-facts li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--border);
+}
+
+.persona-card.selected .persona-facts li { color: var(--ink); }
+
+.persona-select-hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gray);
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--gray-lite);
+  border-radius: 10px;
+}
+
+.selected-persona-banner {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── STEP 2: 식판 ──────────────────────────── */
+.tray-intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--ylw-lite);
+  border: 1px solid var(--yellow);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.tray-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+table.tray-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 560px;
+}
+
+.tray-table th {
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tray-table th:first-child { border-radius: 14px 0 0 0; }
+.tray-table th:last-child  { border-radius: 0 14px 0 0; }
+
+.tray-table thead tr { background: var(--orange); }
+.tray-table th { color: #fff; }
+
+.tray-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tray-table tbody tr:nth-child(even) { background: var(--org-lite); }
+.tray-table tbody tr:last-child td { border-bottom: none; }
+
+.tray-table .food-label {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tray-table .example-text {
+  color: var(--gray);
+  font-size: 12px;
+}
+
+.tray-table textarea, .tray-table input[type="text"] {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12.5px;
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 0.2s;
+  resize: none;
+}
+.tray-table textarea:focus,
+.tray-table input[type="text"]:focus { border-color: var(--orange); }
+.tray-table textarea::placeholder,
+.tray-table input[type="text"]::placeholder { color: #CBD5E0; font-size: 11.5px; }
+
+.cannot-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--cor-lite);
+  color: var(--coral);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ── STEP 3: 픽토그램 ──────────────────────── */
+.picto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 540px) {
+  .picto-grid { grid-template-columns: 1fr; }
+}
+
+.picto-card {
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.picto-card:focus-within { border-color: var(--purple); }
+
+.picto-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--gray-lite);
+}
+
+.picto-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.picto-label-input {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12.5px;
+  border: none;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  color: var(--ink);
+  font-weight: 500;
+}
+.picto-label-input::placeholder { color: #CBD5E0; }
+
+.picto-canvas-wrap {
+  position: relative;
+  background: #fff;
+}
+
+canvas.picto-canvas {
+  display: block;
+  width: 100%;
+  height: 200px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.picto-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--gray-lite);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.tool-btn:hover { border-color: var(--purple); background: var(--pur-lite); }
+.tool-btn.active { border-color: var(--purple); background: var(--purple); }
+
+.color-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+.color-dot:hover { transform: scale(1.2); }
+.color-dot.active { border-color: var(--ink); transform: scale(1.1); }
+
+.size-slider {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  outline: none;
+  width: 60px;
+  cursor: pointer;
+}
+.size-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--purple);
+  cursor: pointer;
+}
+
+.clear-btn {
+  margin-left: auto;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  color: var(--gray);
+  transition: all 0.15s;
+}
+.clear-btn:hover { border-color: var(--coral); color: var(--coral); }
+
+.picto-hint {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--gray);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--pur-lite);
+  line-height: 1.5;
+}
+
+/* ── STEP 4: 성찰 질문 ─────────────────────── */
+.reflection-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reflection-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.reflection-card:focus-within { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+.ref-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ref-icon-wrap {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+
+.ref-header-text {}
+
+.ref-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.ref-question {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.ref-body {
+  padding: 16px 20px;
+}
+
+.ref-textarea {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13.5px;
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  outline: none;
+  color: var(--ink);
+  background: var(--cream);
+  resize: none;
+  min-height: 110px;
+  line-height: 1.8;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ref-textarea:focus { border-color: inherit; background: #fff; }
+.ref-textarea::placeholder { color: #CBD5E0; font-size: 12.5px; }
+
+.ref-counter {
+  font-size: 11px;
+  color: var(--gray);
+  text-align: right;
+  margin-top: 6px;
+}
+
+/* ── COLORS FOR REFLECTION CARDS ─────────── */
+.ref-teal .ref-icon-wrap { background: var(--teal-lite); }
+.ref-teal .ref-type { color: var(--teal); }
+.ref-teal .ref-textarea:focus { border-color: var(--teal); }
+
+.ref-orange .ref-icon-wrap { background: var(--org-lite); }
+.ref-orange .ref-type { color: var(--orange); }
+.ref-orange .ref-textarea:focus { border-color: var(--orange); }
+
+.ref-purple .ref-icon-wrap { background: var(--pur-lite); }
+.ref-purple .ref-type { color: var(--purple); }
+.ref-purple .ref-textarea:focus { border-color: var(--purple); }
+
+/* ── CLOSING ───────────────────────────────── */
+.closing-banner {
+  background: linear-gradient(135deg, var(--teal) 0%, #1A5C52 100%);
+  border-radius: 20px;
+  padding: 36px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(245,200,66,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.06) 0%, transparent 45%);
+}
+
+.closing-emoji { font-size: 48px; display: block; margin-bottom: 16px; }
+.closing-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  position: relative;
+}
+.closing-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.btn-save-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(245,200,66,0.4);
+  transition: all 0.2s;
+  position: relative;
+}
+.btn-save-final:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,200,66,0.5); }
+
+/* ── TOAST ─────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 9999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── SECTION ANIMATION ─────────────────────── */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+section.visible { opacity: 1; transform: none; }
+
+/* ── INSIGHT TOGGLE ─────────────────────────── */
+.insight-toggle-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--teal-mid);
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(45,125,111,0.1);
+}
+
+.insight-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--teal-lite), var(--ylw-lite));
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: background 0.2s;
+}
+.insight-toggle-btn:hover { background: linear-gradient(135deg, #cdeae5, #fdf5d0); }
+
+.insight-toggle-icon { font-size: 22px; flex-shrink: 0; }
+
+.insight-toggle-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.insight-toggle-label strong { font-size: 14px; color: var(--teal); }
+.insight-toggle-label small  { font-size: 11.5px; color: var(--gray); }
+
+.insight-arrow {
+  font-size: 18px;
+  color: var(--teal);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.insight-toggle-btn[aria-expanded="true"] .insight-arrow { transform: rotate(180deg); }
+.insight-toggle-btn[aria-expanded="true"] .insight-toggle-icon::before { content: '🔓'; }
+.insight-toggle-btn[aria-expanded="true"] .insight-toggle-icon { font-size: 0; }
+.insight-toggle-btn[aria-expanded="true"] .insight-toggle-icon::before { font-size: 22px; }
+
+.insight-body {
+  padding: 20px 20px 18px;
+  border-top: 1px dashed var(--teal-mid);
+  animation: insightReveal 0.35s ease;
+}
+
+@keyframes insightReveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PRINT STYLES ───────────────────────────── */
+@media print {
+  .progress-nav, .nav-save, .btn-save-final { display: none !important; }
+  body { background: white; }
+  main { padding: 16px; }
+  .persona-card { break-inside: avoid; }
+  canvas { border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────── -->
+<nav class="progress-nav">
+  <div class="nav-brand">🍽️ 모두를 위한 한 그릇</div>
+  <div class="nav-steps">
+    <a href="#step-info" class="nav-step active" data-target="step-info"><span class="dot"></span>정보</a>
+    <a href="#step-1" class="nav-step" data-target="step-1"><span class="dot"></span>Step 1</a>
+    <a href="#step-2" class="nav-step" data-target="step-2"><span class="dot"></span>Step 2</a>
+    <a href="#step-3" class="nav-step" data-target="step-3"><span class="dot"></span>Step 3</a>
+    <a href="#step-4" class="nav-step" data-target="step-4"><span class="dot"></span>Step 4</a>
+  </div>
+  <button class="nav-save" onclick="saveImage()">📥 저장</button>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────── -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco" style="width:200px;height:200px;top:-60px;right:-60px;"></div>
+  <div class="hero-deco" style="width:120px;height:120px;bottom:-40px;left:40px;"></div>
+
+  <span class="hero-emoji">🍽️</span>
+  <div class="hero-tag">중학교 1학년 사회 · 문화의 다양성과 세계 시민 의식</div>
+  <h1 class="hero-title">모두를 위한 <span>한 그릇</span><br><small style="font-size:0.6em; color:rgba(255,255,255,0.85); font-family:'Noto Sans KR',sans-serif; font-weight:500">' 배려 ' 가 담긴 식단 디자인</small></h1>
+  <p class="hero-sub">음식을 통해 문화적 다양성을 이해하고,<br>모두를 포용하는 식단을 직접 설계해 봅시다.</p>
+  <div class="hero-goal">
+    <span class="hero-goal-icon">💡</span>
+    <p class="hero-goal-text"><strong style="color:#fff;">학습 목표</strong><br>타인의 문화적 배경(종교·체질·신념)을 이해하고, 유니버설 디자인의 가치를 배웁니다.</p>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 48L60 42.7C120 37.3 240 26.7 360 21.3C480 16 600 16 720 18.7C840 21.3 960 26.7 1080 29.3C1200 32 1320 32 1380 32L1440 32V48H1380C1320 48 1200 48 1080 48C960 48 840 48 720 48C600 48 480 48 360 48C240 48 120 48 60 48H0Z" fill="#FAFAF8"/>
+  </svg>
+</div>
+
+<!-- ── MAIN ──────────────────────────────────── -->
+<main id="capture-root">
+
+  <!-- INFO -->
+  <section id="step-info">
+    <div class="info-card">
+      <div class="info-card-title">✏️ &nbsp;학생 정보를 입력하세요</div>
+      <div class="info-grid">
+        <div class="info-field"><label>학년</label><input type="text" id="i-grade" placeholder="1학년"></div>
+        <div class="info-field"><label>반</label><input type="text" id="i-class" placeholder="3반"></div>
+        <div class="info-field"><label>번호</label><input type="text" id="i-num" placeholder="12"></div>
+        <div class="info-field"><label>이름</label><input type="text" id="i-name" placeholder="홍길동"></div>
+        <div class="info-field"><label>날짜</label><input type="date" id="i-date"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section id="step-1">
+    <div class="section-header">
+      <div class="step-badge" style="background:var(--teal);">
+        <div class="step-num">1</div>
+        👥 문화의 다양성 알아보기
+      </div>
+    </div>
+    <p class="section-desc">우리 식탁을 함께할 4명의 친구들을 소개합니다. 카드를 클릭해서 한 명을 선택하고, Step 2~4를 진행하세요!</p>
+
+    <div class="persona-grid">
+
+      <div class="persona-card orange" onclick="selectPersona(this,'자밀','orange')">
+        <div class="persona-check">✓</div>
+        <span class="persona-emoji">🕌</span>
+        <div class="persona-name">자밀</div>
+        <div class="persona-badge">종교 · 무슬림 (이슬람)</div>
+        <ul class="persona-facts">
+          <li>할랄(Halal) 식품만 섭취합니다.</li>
+          <li>돼지고기 및 돼지 성분 식품을 먹을 수 없어요.</li>
+          <li>음주를 하지 않으며, 알코올 성분도 피합니다.</li>
+        </ul>
+      </div>
+
+      <div class="persona-card teal" onclick="selectPersona(this,'리사','teal')">
+        <div class="persona-check">✓</div>
+        <span class="persona-emoji">🌱</span>
+        <div class="persona-name">리사</div>
+        <div class="persona-badge">신념 · 채식주의자 (Vegetarian)</div>
+        <ul class="persona-facts">
+          <li>고기와 생선은 먹지 않아요.</li>
+          <li>계란·우유·치즈는 섭취할 수 있어요! ✔️</li>
+          <li>감자튀김처럼 식물성 재료로 만든 음식은 OK!</li>
+          <li>환경과 동물 권리를 소중히 생각합니다.</li>
+        </ul>
+      </div>
+
+      <div class="persona-card blue" onclick="selectPersona(this,'민수','blue')">
+        <div class="persona-check">✓</div>
+        <span class="persona-emoji">🥛</span>
+        <div class="persona-name">민수</div>
+        <div class="persona-badge">체질 · 유당불내증</div>
+        <ul class="persona-facts">
+          <li>우유 속 유당(락토스)을 소화하기 어렵습니다.</li>
+          <li>유제품 섭취 시 복통·설사가 생길 수 있어요.</li>
+          <li>우유, 치즈, 아이스크림 등이 해당됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="persona-card purple" onclick="selectPersona(this,'나연','purple')">
+        <div class="persona-check">✓</div>
+        <span class="persona-emoji">🌰</span>
+        <div class="persona-name">나연</div>
+        <div class="persona-badge">알레르기 · 견과류</div>
+        <ul class="persona-facts">
+          <li>땅콩·아몬드·호두 등에 심각한 알레르기가 있습니다.</li>
+          <li>소량이라도 먹으면 위험할 수 있어요.</li>
+          <li>교차 오염(같은 기구 사용)도 주의해야 합니다.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="persona-select-hint" id="persona-hint">
+      ☝️ 위 카드 중 한 명을 클릭해서 선택하세요!
+    </div>
+
+    <div class="selected-persona-banner" id="selected-banner">
+      <span id="selected-emoji" style="font-size:24px;"></span>
+      <span id="selected-text" style="font-size:14px;"></span>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step-2">
+    <div class="section-header">
+      <div class="step-badge" style="background:var(--orange);">
+        <div class="step-num">2</div>
+        🍱 식판 디자인하기
+      </div>
+    </div>
+    <p class="section-desc">선택한 친구를 위한 급식 식판을 설계해 보세요. 단순히 빼는 것이 아니라, <strong>대체 식재료</strong>를 고민하는 것이 핵심입니다!</p>
+
+    <div class="tray-intro">
+      <span style="font-size:20px;">⚠️</span>
+      <span>오른쪽 두 칸을 채워보세요. <strong>왜 먹을 수 없는지</strong> 이유와, <strong>어떤 식재료로 바꿀 수 있는지</strong>를 고민해봐요.</span>
+    </div>
+
+    <div class="tray-table-wrap">
+      <table class="tray-table">
+        <thead>
+          <tr>
+            <th style="width:90px;">구성</th>
+            <th style="width:180px;">오늘의 급식 메뉴 🍴</th>
+            <th>❌ 먹을 수 없는 이유</th>
+            <th>✅ 대체 식재료 / 메뉴 제안</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="food-label">🍚 밥</div></td>
+            <td><div class="example-text">참기름 김치볶음밥</div></td>
+            <td><input type="text" placeholder="이유를 써보세요..."></td>
+            <td><input type="text" placeholder="대체 메뉴를 써보세요..."></td>
+          </tr>
+          <tr>
+            <td><div class="food-label">🍲 국</div></td>
+            <td><div class="example-text">순두부찌개<br><span style="font-size:11px;color:#aaa;">(다진 돼지고기 포함)</span></div></td>
+            <td><input type="text" placeholder="이유를 써보세요..."></td>
+            <td><input type="text" placeholder="대체 메뉴를 써보세요..."></td>
+          </tr>
+          <tr>
+            <td><div class="food-label">🥩 메인</div></td>
+            <td><div class="example-text">소불고기<br><span style="font-size:11px;color:#aaa;">+ 바삭 감자튀김 🍟</span></div></td>
+            <td><input type="text" placeholder="이유를 써보세요..."></td>
+            <td><input type="text" placeholder="대체 메뉴를 써보세요..."></td>
+          </tr>
+          <tr>
+            <td><div class="food-label">🥗 보조찬</div></td>
+            <td><div class="example-text">치즈 계란말이<br><span style="font-size:11px;color:#aaa;">(치즈 듬뿍)</span></div></td>
+            <td><input type="text" placeholder="이유를 써보세요..."></td>
+            <td><input type="text" placeholder="대체 메뉴를 써보세요..."></td>
+          </tr>
+          <tr>
+            <td><div class="food-label">🍮 디저트</div></td>
+            <td><div class="example-text">호두강정 🌰<br><span style="font-size:11px;color:#aaa;">+ 딸기우유</span></div></td>
+            <td><input type="text" placeholder="이유를 써보세요..."></td>
+            <td><input type="text" placeholder="대체 메뉴를 써보세요..."></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step-3">
+    <div class="section-header">
+      <div class="step-badge" style="background:var(--purple);">
+        <div class="step-num">3</div>
+        🎨 픽토그램 디자인하기
+      </div>
+    </div>
+    <p class="section-desc">글자 없이도 <strong>"이 음식에는 ○○이 없습니다"</strong>를 알릴 수 있는 픽토그램을 직접 그려보세요. 이것이 바로 <strong>유니버설 디자인</strong>의 힘입니다! 🌟</p>
+
+    <!-- 픽토그램 예시 -->
+    <div style="background:#fff;border-radius:14px;border:1.5px solid var(--purple);padding:20px 24px;margin-bottom:22px;">
+      <div style="font-size:12px;font-weight:700;color:var(--purple);letter-spacing:1.5px;margin-bottom:14px;">💡 픽토그램 예시 — 이런 식으로 그려보세요!</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <!-- 돼지고기 없음 -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 80 80" width="80" height="80" style="display:block;margin:0 auto 6px;">
+            <circle cx="40" cy="40" r="36" fill="#FEF0E7" stroke="#E8773D" stroke-width="2.5"/>
+            <text x="40" y="46" font-size="28" text-anchor="middle" dominant-baseline="middle">🐷</text>
+            <line x1="16" y1="16" x2="64" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+            <line x1="64" y1="16" x2="16" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:11px;color:var(--gray);font-weight:600;">돼지고기 없음</div>
+        </div>
+        <!-- 유제품 없음 -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 80 80" width="80" height="80" style="display:block;margin:0 auto 6px;">
+            <circle cx="40" cy="40" r="36" fill="#EBF3FB" stroke="#3A7FC1" stroke-width="2.5"/>
+            <text x="40" y="46" font-size="28" text-anchor="middle" dominant-baseline="middle">🥛</text>
+            <line x1="16" y1="16" x2="64" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+            <line x1="64" y1="16" x2="16" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:11px;color:var(--gray);font-weight:600;">유제품 없음</div>
+        </div>
+        <!-- 견과류 없음 -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 80 80" width="80" height="80" style="display:block;margin:0 auto 6px;">
+            <circle cx="40" cy="40" r="36" fill="#F3EEFB" stroke="#7B5EA7" stroke-width="2.5"/>
+            <text x="40" y="46" font-size="28" text-anchor="middle" dominant-baseline="middle">🌰</text>
+            <line x1="16" y1="16" x2="64" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+            <line x1="64" y1="16" x2="16" y2="64" stroke="#E8566A" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:11px;color:var(--gray);font-weight:600;">견과류 없음</div>
+        </div>
+        <!-- 채식 가능 -->
+        <div style="text-align:center;">
+          <svg viewBox="0 0 80 80" width="80" height="80" style="display:block;margin:0 auto 6px;">
+            <circle cx="40" cy="40" r="36" fill="#E4F4F1" stroke="#2D7D6F" stroke-width="2.5"/>
+            <text x="40" y="46" font-size="28" text-anchor="middle" dominant-baseline="middle">🌱</text>
+            <circle cx="58" cy="22" r="12" fill="#2D7D6F"/>
+            <text x="58" y="26" font-size="14" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+          </svg>
+          <div style="font-size:11px;color:var(--gray);font-weight:600;">채식 가능</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px 14px;background:var(--ylw-lite);border-radius:8px;font-size:12px;color:var(--ink);border-left:3px solid var(--yellow);">
+        💡 <strong>핵심 아이디어:</strong> 원 안에 대상을 그리고 ✕를 그으면 "없음", ✓를 그으면 "OK"! 언어를 몰라도 누구나 이해할 수 있어요.
+      </div>
+    </div>
+
+    <div class="picto-grid">
+      <div class="picto-card" id="picto-1">
+        <div class="picto-header">
+          <div class="picto-num">1</div>
+          <input class="picto-label-input" type="text" placeholder="픽토그램 제목 (예: 돼지고기 없음)">
+        </div>
+        <div class="picto-canvas-wrap">
+          <canvas class="picto-canvas" id="canvas-1" width="400" height="200"></canvas>
+        </div>
+        <div class="picto-tools" id="tools-1">
+          <div class="color-dot active" style="background:#1E1E2E;" data-color="#1E1E2E" onclick="setColor(1,this)"></div>
+          <div class="color-dot" style="background:#E8566A;" data-color="#E8566A" onclick="setColor(1,this)"></div>
+          <div class="color-dot" style="background:#3A7FC1;" data-color="#3A7FC1" onclick="setColor(1,this)"></div>
+          <div class="color-dot" style="background:#2D7D6F;" data-color="#2D7D6F" onclick="setColor(1,this)"></div>
+          <div class="color-dot" style="background:#F5C842;" data-color="#F5C842" onclick="setColor(1,this)"></div>
+          <div class="color-dot" style="background:#ffffff;border:1.5px solid #ccc;" data-color="#ffffff" onclick="setColor(1,this)"></div>
+          <input type="range" class="size-slider" min="2" max="20" value="4" oninput="setSize(1,this.value)">
+          <button class="tool-btn active" id="pen-1" title="펜" onclick="setTool(1,'pen')">✏️</button>
+          <button class="tool-btn" id="eraser-1" title="지우개" onclick="setTool(1,'eraser')">⬜</button>
+          <button class="clear-btn" onclick="clearCanvas(1)">전체 지우기</button>
+        </div>
+        <div class="picto-hint">✏️ 마우스나 손가락으로 직접 그려보세요!</div>
+      </div>
+
+      <div class="picto-card" id="picto-2">
+        <div class="picto-header">
+          <div class="picto-num" style="background:var(--blue);">2</div>
+          <input class="picto-label-input" type="text" placeholder="픽토그램 제목 (예: 유제품 없음)">
+        </div>
+        <div class="picto-canvas-wrap">
+          <canvas class="picto-canvas" id="canvas-2" width="400" height="200"></canvas>
+        </div>
+        <div class="picto-tools" id="tools-2">
+          <div class="color-dot active" style="background:#1E1E2E;" data-color="#1E1E2E" onclick="setColor(2,this)"></div>
+          <div class="color-dot" style="background:#E8566A;" data-color="#E8566A" onclick="setColor(2,this)"></div>
+          <div class="color-dot" style="background:#3A7FC1;" data-color="#3A7FC1" onclick="setColor(2,this)"></div>
+          <div class="color-dot" style="background:#2D7D6F;" data-color="#2D7D6F" onclick="setColor(2,this)"></div>
+          <div class="color-dot" style="background:#F5C842;" data-color="#F5C842" onclick="setColor(2,this)"></div>
+          <div class="color-dot" style="background:#ffffff;border:1.5px solid #ccc;" data-color="#ffffff" onclick="setColor(2,this)"></div>
+          <input type="range" class="size-slider" min="2" max="20" value="4" oninput="setSize(2,this.value)">
+          <button class="tool-btn active" id="pen-2" title="펜" onclick="setTool(2,'pen')">✏️</button>
+          <button class="tool-btn" id="eraser-2" title="지우개" onclick="setTool(2,'eraser')">⬜</button>
+          <button class="clear-btn" onclick="clearCanvas(2)">전체 지우기</button>
+        </div>
+        <div class="picto-hint">✏️ 마우스나 손가락으로 직접 그려보세요!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step-4">
+    <div class="section-header">
+      <div class="step-badge" style="background:var(--coral);">
+        <div class="step-num">4</div>
+        🌍 사회적 성찰 질문
+      </div>
+    </div>
+    <p class="section-desc">식단을 설계하면서 느낀 점과 생각을 자유롭게 써보세요. 정답은 없어요! 여러분의 솔직한 생각이 가장 소중합니다. 🌟</p>
+
+    <div class="reflection-grid">
+
+      <!-- 🔒 접이식 인사이트 카드 -->
+      <div class="insight-toggle-wrap">
+        <button class="insight-toggle-btn" onclick="toggleInsight(this)" aria-expanded="false">
+          <span class="insight-toggle-icon">🔒</span>
+          <span class="insight-toggle-label">
+            <strong>잠깐, 생각해볼까요?</strong>
+            <small>— Step 2~3을 모두 마친 후 클릭해서 확인하세요!</small>
+          </span>
+          <span class="insight-arrow">▾</span>
+        </button>
+        <div class="insight-body" id="insight-body" hidden>
+          <p style="font-size:13.5px;color:var(--ink);line-height:1.75;margin-bottom:16px;">
+            Step 2에서 만든 식단을 다시 보세요.<br>
+            선택한 친구를 위해 일부 메뉴를 바꿔야 했지만… <strong>사실 함께 먹을 수 있는 음식이 꽤 많지 않나요?</strong> 🍽️
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;">
+            <div style="background:var(--org-lite);border-radius:10px;padding:12px 14px;border:1px solid #f5d0b8;">
+              <div style="font-size:12px;font-weight:700;color:var(--orange);margin-bottom:6px;">🕌 자밀과 함께 먹을 수 있는 것</div>
+              <div style="font-size:12px;color:var(--ink);line-height:1.9;">
+                김치볶음밥 ✅ &nbsp; 소불고기 ✅<br>
+                감자튀김 ✅ &nbsp; 계란말이 ✅<br>
+                호두강정 ✅ &nbsp; 딸기우유 ✅<br>
+                <span style="color:var(--coral);font-size:11px;">⚠️ 순두부찌개 돼지고기 → 채수로만 바꾸면 OK!</span>
+              </div>
+            </div>
+            <div style="background:var(--teal-lite);border-radius:10px;padding:12px 14px;border:1px solid #b8ddd8;">
+              <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px;">🌱 리사와 함께 먹을 수 있는 것</div>
+              <div style="font-size:12px;color:var(--ink);line-height:1.9;">
+                김치볶음밥 ✅ &nbsp; 감자튀김 ✅<br>
+                치즈 계란말이 ✅ &nbsp; 딸기우유 ✅<br>
+                호두강정 ✅<br>
+                <span style="color:var(--coral);font-size:11px;">⚠️ 소불고기·순두부찌개 → 두부구이/콩고기로!</span>
+              </div>
+            </div>
+            <div style="background:var(--blu-lite);border-radius:10px;padding:12px 14px;border:1px solid #b8d6f0;">
+              <div style="font-size:12px;font-weight:700;color:var(--blue);margin-bottom:6px;">🥛 민수와 함께 먹을 수 있는 것</div>
+              <div style="font-size:12px;color:var(--ink);line-height:1.9;">
+                김치볶음밥 ✅ &nbsp; 순두부찌개 ✅<br>
+                소불고기 ✅ &nbsp; 감자튀김 ✅<br>
+                호두강정 ✅<br>
+                <span style="color:var(--coral);font-size:11px;">⚠️ 치즈계란말이 치즈 빼기 / 딸기우유 → 두유로!</span>
+              </div>
+            </div>
+            <div style="background:var(--pur-lite);border-radius:10px;padding:12px 14px;border:1px solid #d0c0ec;">
+              <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px;">🌰 나연과 함께 먹을 수 있는 것</div>
+              <div style="font-size:12px;color:var(--ink);line-height:1.9;">
+                김치볶음밥 ✅ &nbsp; 순두부찌개 ✅<br>
+                소불고기 ✅ &nbsp; 감자튀김 ✅<br>
+                치즈 계란말이 ✅ &nbsp; 딸기우유 ✅<br>
+                <span style="color:var(--coral);font-size:11px;">⚠️ 호두강정만 → 과일로 바꾸면 OK!</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:linear-gradient(135deg,var(--teal-lite),var(--ylw-lite));border-radius:10px;padding:14px 16px;border-left:4px solid var(--teal);font-size:13px;color:var(--ink);line-height:1.8;">
+            ✨ <strong>어때요?</strong> 생각보다 함께 먹을 수 있는 메뉴가 훨씬 많죠?<br>
+            이슬람 친구나 채식주의 친구와의 식사가 그리 어렵지 않다는 걸 느꼈나요?<br>
+            단 <strong>한두 가지 메뉴만 바꿔도</strong> 모두가 같은 식탁에 앉을 수 있답니다! 🌍
+          </div>
+        </div>
+      </div>
+
+      <div class="reflection-card ref-teal">
+        <div class="ref-header">
+          <div class="ref-icon-wrap">💬</div>
+          <div class="ref-header-text">
+            <div class="ref-type">공 감 (Empathy)</div>
+            <div class="ref-question">식단을 짜면서 어떤 어려움을 느꼈나요? 선택한 친구의 입장에서 학교 급식이 어떻게 느껴질지 상상해 보세요.</div>
+          </div>
+        </div>
+        <div class="ref-body">
+          <textarea class="ref-textarea" id="ref-1" placeholder="예: 처음에는 간단할 것 같았는데, 막상 해보니 거의 모든 메뉴를 바꿔야 해서 놀랐습니다. 매일 이런 상황인 친구는..." oninput="updateCounter(1)" maxlength="500"></textarea>
+          <div class="ref-counter" id="counter-1">0 / 500자</div>
+        </div>
+      </div>
+
+      <div class="reflection-card ref-orange">
+        <div class="ref-header">
+          <div class="ref-icon-wrap">⚙️</div>
+          <div class="ref-header-text">
+            <div class="ref-type">시스템 사고 (Systems Thinking)</div>
+            <div class="ref-question">이 문제를 해결하기 위해 학교 시스템(급식실, 메뉴 선택 방식, 제도 등)이 어떻게 바뀌어야 할까요?</div>
+          </div>
+        </div>
+        <div class="ref-body">
+          <textarea class="ref-textarea" id="ref-2" placeholder="예: 학생들이 사전에 자신의 식이 제한을 등록할 수 있는 시스템을 만들고, 급식실에서 선택 메뉴제를 운영하면..." oninput="updateCounter(2)" maxlength="500"></textarea>
+          <div class="ref-counter" id="counter-2">0 / 500자</div>
+        </div>
+      </div>
+
+      <div class="reflection-card ref-purple">
+        <div class="ref-header">
+          <div class="ref-icon-wrap">🌐</div>
+          <div class="ref-header-text">
+            <div class="ref-type">세계 시민 의식 (Global Citizenship)</div>
+            <div class="ref-question">"모든 학생에게 같은 급식을 제공하는 것이 효율적이다"라는 주장에 반박해 보세요. 효율성보다 인권이 중요한 이유는 무엇인가요?</div>
+          </div>
+        </div>
+        <div class="ref-body">
+          <textarea class="ref-textarea" id="ref-3" placeholder="예: 효율성을 앞세우면 소수자의 권리가 무시됩니다. 음식은 단순한 영양 공급이 아니라 문화와 신앙의 문제이기 때문에..." oninput="updateCounter(3)" maxlength="500"></textarea>
+          <div class="ref-counter" id="counter-3">0 / 500자</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing">
+    <div class="closing-banner">
+      <span class="closing-emoji">🎉</span>
+      <div class="closing-title">활동을 마쳤습니다!</div>
+      <p class="closing-text">수고했어요! 내가 만든 식단은 누군가의 하루를 특별하게 만드는 <strong style="color:var(--yellow);">배려</strong>입니다.<br>오늘 배운 유니버설 디자인을 일상에서도 실천해 보세요. 🌱</p>
+      <button class="btn-save-final" onclick="saveImage()">📥 &nbsp;내 활동지 이미지로 저장하기</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── PERSONA SELECTION ───────────────────────── */
+let selectedPersona = null;
+const personaBannerColors = {
+  orange: { bg: 'var(--org-lite)', border: 'var(--orange)', color: 'var(--orange)' },
+  teal:   { bg: 'var(--teal-lite)', border: 'var(--teal)', color: 'var(--teal)' },
+  blue:   { bg: 'var(--blu-lite)', border: 'var(--blue)', color: 'var(--blue)' },
+  purple: { bg: 'var(--pur-lite)', border: 'var(--purple)', color: 'var(--purple)' },
+};
+const personaEmojis = { '자밀':'🕌', '리사':'🌱', '민수':'🥛', '나연':'🌰' };
+
+function selectPersona(card, name, color) {
+  document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedPersona = { name, color };
+
+  const hint = document.getElementById('persona-hint');
+  hint.style.display = 'none';
+
+  const banner = document.getElementById('selected-banner');
+  const { bg, border, colVal } = personaBannerColors[color] || {};
+  banner.style.display = 'flex';
+  banner.style.background = `var(--${color === 'teal' ? 'teal' : color}-lite, #f5f5f5)`;
+  banner.style.border = `2px solid var(--${color})`;
+  banner.style.borderRadius = '12px';
+
+  document.getElementById('selected-emoji').textContent = personaEmojis[name] || '👤';
+  document.getElementById('selected-text').innerHTML =
+    `<strong style="color:var(--${color})">${name}</strong>를 선택했습니다! Step 2~4를 이 친구의 입장에서 채워보세요. 화이팅! 💪`;
+  
+  showToast(`${personaEmojis[name]} ${name} 선택 완료!`);
+}
+
+/* ── CANVAS DRAWING ──────────────────────────── */
+const canvasState = {};
+
+function initCanvas(num) {
+  const canvas = document.getElementById('canvas-' + num);
+  const ctx = canvas.getContext('2d');
+  
+  // Set actual pixel size
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = canvas.offsetWidth * 2;
+  canvas.height = 200 * 2;
+  ctx.scale(2, 2);
+  
+  ctx.fillStyle = '#FAFAF8';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw guide grid
+  ctx.strokeStyle = '#E5E7EB';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < canvas.offsetWidth; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 200); ctx.stroke();
+  }
+  for (let y = 0; y < 200; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.offsetWidth, y); ctx.stroke();
+  }
+
+  canvasState[num] = {
+    isDrawing: false,
+    color: '#1E1E2E',
+    size: 4,
+    tool: 'pen',
+    ctx,
+    canvas,
+    lastX: 0, lastY: 0
+  };
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const scaleX = canvas.offsetWidth / r.width;
+    const scaleY = 200 / r.height;
+    if (e.touches) {
+      return {
+        x: (e.touches[0].clientX - r.left) * scaleX,
+        y: (e.touches[0].clientY - r.top) * scaleY
+      };
+    }
+    return {
+      x: (e.clientX - r.left) * scaleX,
+      y: (e.clientY - r.top) * scaleY
+    };
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    const s = canvasState[num];
+    s.isDrawing = true;
+    const pos = getPos(e);
+    s.lastX = pos.x; s.lastY = pos.y;
+    s.ctx.beginPath();
+    s.ctx.arc(pos.x, pos.y, s.size / 2, 0, Math.PI * 2);
+    s.ctx.fillStyle = s.tool === 'eraser' ? '#FAFAF8' : s.color;
+    s.ctx.fill();
+  }
+
+  function draw(e) {
+    e.preventDefault();
+    const s = canvasState[num];
+    if (!s.isDrawing) return;
+    const pos = getPos(e);
+    s.ctx.beginPath();
+    s.ctx.moveTo(s.lastX, s.lastY);
+    s.ctx.lineTo(pos.x, pos.y);
+    s.ctx.strokeStyle = s.tool === 'eraser' ? '#FAFAF8' : s.color;
+    s.ctx.lineWidth = s.size;
+    s.ctx.lineCap = 'round';
+    s.ctx.lineJoin = 'round';
+    s.ctx.stroke();
+    s.lastX = pos.x; s.lastY = pos.y;
+  }
+
+  function stopDraw() { canvasState[num].isDrawing = false; }
+
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', stopDraw);
+  canvas.addEventListener('mouseleave', stopDraw);
+  canvas.addEventListener('touchstart', startDraw, { passive: false });
+  canvas.addEventListener('touchmove', draw, { passive: false });
+  canvas.addEventListener('touchend', stopDraw);
+}
+
+function setColor(num, dotEl) {
+  const color = dotEl.dataset.color;
+  canvasState[num].color = color;
+  canvasState[num].tool = 'pen';
+  document.querySelectorAll(`#tools-${num} .color-dot`).forEach(d => d.classList.remove('active'));
+  dotEl.classList.add('active');
+  setTool(num, 'pen');
+}
+
+function setSize(num, val) {
+  canvasState[num].size = parseInt(val);
+}
+
+function setTool(num, tool) {
+  canvasState[num].tool = tool;
+  document.getElementById('pen-' + num).classList.toggle('active', tool === 'pen');
+  document.getElementById('eraser-' + num).classList.toggle('active', tool === 'eraser');
+}
+
+function clearCanvas(num) {
+  const s = canvasState[num];
+  s.ctx.fillStyle = '#FAFAF8';
+  s.ctx.fillRect(0, 0, s.canvas.offsetWidth * 2, 200 * 2);
+  s.ctx.strokeStyle = '#E5E7EB';
+  s.ctx.lineWidth = 0.5;
+  for (let x = 0; x < s.canvas.offsetWidth; x += 40) {
+    s.ctx.beginPath(); s.ctx.moveTo(x, 0); s.ctx.lineTo(x, 200); s.ctx.stroke();
+  }
+  for (let y = 0; y < 200; y += 40) {
+    s.ctx.beginPath(); s.ctx.moveTo(0, y); s.ctx.lineTo(s.canvas.offsetWidth, y); s.ctx.stroke();
+  }
+}
+
+/* ── INSIGHT TOGGLE ─────────────────────────── */
+function toggleInsight(btn) {
+  const body = document.getElementById('insight-body');
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !expanded);
+  if (expanded) {
+    body.hidden = true;
+    btn.querySelector('.insight-toggle-icon').textContent = '🔒';
+  } else {
+    body.hidden = false;
+    btn.querySelector('.insight-toggle-icon').textContent = '🔓';
+    body.style.animation = 'none';
+    body.offsetHeight; // reflow
+    body.style.animation = '';
+  }
+}
+
+/* ── COUNTER ─────────────────────────────────── */
+function updateCounter(num) {
+  const ta = document.getElementById('ref-' + num);
+  document.getElementById('counter-' + num).textContent = ta.value.length + ' / 500자';
+}
+
+/* ── SCROLL SPY ──────────────────────────────── */
+const sections = ['step-info','step-1','step-2','step-3','step-4'];
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.nav-step').forEach(s => s.classList.remove('active'));
+      const link = document.querySelector(`.nav-step[data-target="${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+/* ── REVEAL ON SCROLL ────────────────────────── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('section').forEach(s => {
+  observer.observe(s);
+  revealObserver.observe(s);
+});
+
+/* ── SAVE IMAGE ──────────────────────────────── */
+function saveImage() {
+  showToast('⏳ 이미지 저장 중...');
+  const root = document.getElementById('capture-root');
+  html2canvas(root, {
+    scale: 1.5,
+    useCORS: true,
+    allowTaint: true,
+    backgroundColor: '#FAFAF8',
+    logging: false,
+    ignoreElements: el => el.classList.contains('progress-nav')
+  }).then(canvas => {
+    const name = document.getElementById('i-name').value || '학생';
+    const link = document.createElement('a');
+    link.download = `모두를위한한그릇_${name}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ 저장 완료!');
+  }).catch(() => showToast('❌ 저장 중 오류가 발생했습니다.'));
+}
+
+/* ── TOAST ───────────────────────────────────── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ── INIT ────────────────────────────────────── */
+window.addEventListener('load', () => {
+  initCanvas(1);
+  initCanvas(2);
+  // Set today's date
+  document.getElementById('i-date').valueAsDate = new Date();
+  // Make all sections visible after a stagger
+  document.querySelectorAll('section').forEach((s, i) => {
+    setTimeout(() => s.classList.add('visible'), i * 80);
+  });
+});
+
+window.addEventListener('resize', () => {
+  // Re-init canvases on resize
+  setTimeout(() => { initCanvas(1); initCanvas(2); }, 100);
+});
+</script>
+</body>
+</html>
